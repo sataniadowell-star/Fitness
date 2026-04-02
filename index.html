@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeakPulse Fitness - Transform Your Body</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --violet-dark: #1a0d2e;
+            --blue-electric: #0f3460;
+            --teal-glow: #00d4aa;
+            --neon-green: #39ff14;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-glow: 0 20px 40px rgba(0, 212, 170, 0.3);
+            --shadow-hover: 0 30px 60px rgba(57, 255, 20, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: #e0e6ed;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, var(--violet-dark) 0%, var(--blue-electric) 50%, #0f4c75 100%);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 13, 46, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--teal-glow), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: #e0e6ed;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--neon-green);
+            background: rgba(57, 255, 20, 0.1);
+            box-shadow: 0 5px 15px rgba(57, 255, 20, 0.3);
+        }
+
+        /* Hero Section */
+        #home {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, var(--teal-glow), var(--neon-green), var(--teal-glow));
+            animation: gradientPulse 4s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes gradientPulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.05); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(3.5rem, 10vw, 7rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #fff, var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glowText 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glowText {
+            from { filter: drop-shadow(0 0 20px var(--neon-green)); }
+            to { filter: drop-shadow(0 0 30px var(--neon-green)); }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        .cta-hero {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--neon-green), var(--teal-glow));
+            color: var(--violet-dark);
+            padding: 1.3rem 3.5rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: var(--shadow-glow);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-hero:hover::before {
+            left: 100%;
+        }
+
+        .cta-hero:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Sections */
+        section {
+            padding: 120px 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--teal-glow), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--neon-green);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .glass-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Dashboard Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            position: relative;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', monospace;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--neon-green), var(--teal-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Progress Rings */
+        .progress-ring {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .progress-ring-circle {
+            transform: rotate(-90deg);
+            transition: stroke-dasharray 1.5s ease;
+        }
+
+        /* Workouts Grid */
+        .workouts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .workout-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--neon-green), var(--teal-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .difficulty {
+            display: inline-block;
+            background: var(--neon-green);
+            color: var(--violet-dark);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 1rem;
+        }
+
+        /* Progress Section */
+        .progress-visuals {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 0 3px rgba(57, 255, 20, 0.2);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1s ease-out;
+        }
+
+        .fade-in.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--neon-green);
+            color: var(--violet-dark);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .back-to-top.show {
+            display: flex;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(26, 13, 46, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 4rem 0 2rem;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-creator {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--teal-glow), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .stats-grid,
+            .workouts-grid,
+            .progress-visuals {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">PeakPulse</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#workouts">Workouts</a></li>
+                <li><a href="#nutrition">Nutrition</a></li>
+                <li><a href="#progress">Progress</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home / Hero -->
+    <section id="home">
+        <div class="hero-content">
+            <h1>UNLEASH<br>YOUR PEAK</h1>
+            <p>Transform your body and mind with science-backed workouts, precision nutrition, and real-time progress tracking. Your fitness revolution starts now.</p>
+            <a href="#dashboard" class="cta-hero">Launch Dashboard</a>
+        </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Fitness Dashboard</h2>
+                <p class="section-subtitle">Real-time stats powering your transformation</p>
+            </div>
+            <div class="stats-grid">
+                <div class="glass-card stat-card fade-in">
+                    <div class="stat-number" data-target="12450">0</div>
+                    <div class="stat-label">STEPS TODAY</div>
+                </div>
+                <div class="glass-card stat-card fade-in">
+                    <div class="stat-number" data-target="840">0</div>
+                    <div class="stat-label">KCAL BURNED</div>
+                </div>
+                <div class="glass-card stat-card fade-in">
+                    <div class="stat-number" data-target="4">0</div>
+                    <div class="stat-label">WORKOUTS WEEK</div>
+                </div>
+                <div class="glass-card stat-card fade-in">
+                    <div class="progress-ring">
+                        <svg width="140" height="140">
+                            <circle cx="70" cy="70" r="60" fill="none" stroke="#2a2a2a" stroke-width="8"></circle>
+                            <circle class="progress-ring-circle" cx="70" cy="70" r="60" fill="none" stroke="url(#gradient)" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 377"></circle>
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="var(--teal-glow)"/>
+                                    <stop offset="100%" stop-color="var(--neon-green)"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="stat-number">87%</div>
+                    <div class="stat-label">GOAL ACHIEVED</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workouts -->
+    <section id="workouts" class="fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Workouts</h2>
+                <p class="section-subtitle">Science-backed programs for every level</p>
+            </div>
+            <div class="workouts-grid">
+                <div class="glass-card fade-in">
+                    <div class="workout-icon"><i class="fas fa-dumbbell"></i></div>
+                    <h3>Strength Builder</h3>
+                    <p>Full-body compound lifts with progressive overload. Build muscle, boost metabolism.</p>
+                    <div>45 min • <span class="difficulty">Intermediate</span></div>
+                </div>
+                <div class="glass-card fade-in">
+                    <div class="workout-icon"><i class="fas fa-running"></i></div>
+                    <h3>HIIT Burner</h3>
+                    <p>High-intensity intervals torching fat. 4x metabolic boost vs. steady cardio.</p>
+                    <div>30 min • <span class="difficulty">Advanced</span></div>
+                </div>
+                <div class="glass-card fade-in">
+                    <div class="workout-icon"><i class="fas fa-heart-pulse"></i></div>
+                    <h3>Mobility Flow</h3>
+                    <p>Dynamic stretching + yoga fusion. Improve range, prevent injury, enhance recovery.</p>
+                    <div>25 min • <span class="difficulty">Beginner</span></div>
+                </div>
+                <div class="glass-card fade-in">
+                    <div class="workout-icon"><i class="fas fa-bicycle"></i></div>
+                    <h3>Endurance Base</h3>
+                    <p>Zone 2 cardio building aerobic capacity. Foundation for marathon performance.</p>
+                    <div>60 min • <span class="difficulty">Intermediate</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nutrition -->
+    <section id="nutrition" class="fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Precision Nutrition</h2>
+                <p class="section-subtitle">Fuel your transformation with smart macros</p>
+            </div>
+            <div class="glass-card" style="max-width: 800px; margin: 3rem auto 0;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center;">
+                    <div>
+                        <div style="font-size: 3rem; background: linear-gradient(45deg, var(--teal-glow), var(--neon-green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem;">2,450</div>
+                        <div>Daily Calories</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 3rem; background: linear-gradient(45deg, var(--teal-glow), var(--neon-green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem;">180g</div>
+                        <div>Protein Target</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 3rem; background: linear-gradient(45deg, var(--teal-glow), var(--neon-green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem;">220g</div>
+                        <div>Carbs</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 3rem; background: linear-gradient(45deg, var(--teal-glow), var(--neon-green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem;">75g</div>
+                        <div>Fats</div>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 2rem; font-size: 1.2rem; opacity: 0.9;">Macro-perfect meals delivered to your door. Science-backed for maximum results.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress -->
+    <section id="progress" class="fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Your Progress</h2>
+                <p class="section-subtitle">Visual proof of your transformation journey</p>
+            </div>
+            <div class="progress-visuals">
+                <div class="glass-card">
+                    <h3 style="margin-bottom: 2rem; color: var(--neon-green);">Weight Loss</h3>
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">-14.2kg</div>
+                    <p>12 weeks • 1.2kg/week average</p>
+                </div>
+                <div class="glass-card">
+                    <h3 style="margin-bottom: 2rem; color: var(--neon-green);">Muscle Gain</h3>
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">+3.8kg</div>
+                    <p>Lean mass increase via DEXA scan</p>
+                </div>
+                <div class="glass-card">
+                    <h3 style="margin-bottom: 2rem; color: var(--neon-green);">VO2 Max</h3>
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">+18%</div>
+                    <p>Cardio capacity improvement</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About -->
+    <section id="about" class="fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Meet Your Guide</h2>
+            </div>
+            <div class="glass-card" style="max-width: 700px; margin: 0 auto;">
+                <div style="text-align: center;">
+                    <div class="workout-icon" style="font-size: 5rem; margin-bottom: 2rem;"><i class="fas fa-user-tie"></i></div>
+                    <h2 style="font-size: 2.8rem; margin-bottom: 1.5rem; color: var(--neon-green);">Djamhyre Ngujo</h2>
+                    <p style="font-size: 1.3rem; opacity: 0.95; margin-bottom: 2rem;">Creator of PeakPulse Fitness | Certified Trainer | Nutrition Specialist</p>
+                    <p>"I built PeakPulse to cut through fitness noise. Science first, results guaranteed. Your transformation is my obsession."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="fade-in">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Start Today</h2>
+                <p class="section-subtitle">Ready to transform? Let's talk.</p>
+            </div>
+            <form class="contact-form glass-card">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" placeholder="Your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Goal</label>
+                    <select required>
+                        <option value="">Select your primary goal</option>
+                        <option value="fat-loss">Fat Loss</option>
+                        <option value="muscle-gain">Muscle Gain</option>
+                        <option value="endurance">Endurance</option>
+                        <option value="general">General Fitness</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea placeholder="Tell me about your fitness journey..." rows="5" required></textarea>
+                </div>
+                <button type="submit" class="cta-hero" style="width: 100%;">Launch My Transformation</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-creator">Created by Djamhyre Ngujo</div>
+            <p style="margin-top: 1rem; opacity: 0.8;">© 2026 PeakPulse Fitness. All rights reserved. | <a href="#home" style="color: var(--teal-glow);">Home</a> | <a href="#dashboard" style="color: var(--teal-glow);">Dashboard</a> | <a href="#workouts" style="color: var(--teal-glow);">Workouts</a></p>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // Navigation active state
+        const navLinks = document.querySelectorAll('.nav-links a');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            const scrollY = window.scrollY + 200;
+
+            sections.forEach(section => {
+                if (scrollY >= section.offsetTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                
+     link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Animated counters
+        const counters = document.querySelectorAll('.stat-number[data-target]');
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / 100;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(animateCounters, 20);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        };
+
+        // Trigger counters when dashboard is visible
+        observer.observe(document.querySelector('#dashboard'));
+
+        // Progress ring animation
+        const progressRing = document.querySelector('.progress-ring-circle');
+        if (progressRing) {
+            const circumference = 377; // 2 * π * 60
+            const progress = 87; // 87%
+            const offset = circumference - (progress / 100) * circumference;
+            progressRing.style.strokeDasharray = `${circumference - offset} ${offset}`;
+        }
+
+        // Back to top
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 800) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Contact form
+        document.querySelector('.contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Simulate form submission
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = 'Launching...';
+            btn.style.background = 'var(--neon-green)';
+            
+            setTimeout(() => {
+                btn.innerText = 'Transformation Launched! 🚀';
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    e.target.reset();
+                }, 2000);
+            }, 1500);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(26, 13, 46, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(26, 13, 46, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
